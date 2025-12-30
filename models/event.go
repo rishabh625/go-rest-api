@@ -69,3 +69,19 @@ func GetEvent(id int64) Event {
 	}
 	return event
 }
+
+func (event Event) UpdateEvent() error {
+	query := `update events
+	 set name=?, description=?, location=?,datetime=?
+	where id=?`
+	stmt, err := db.DB.Prepare(query)
+	if err != nil {
+		panic(err)
+	}
+	defer stmt.Close()
+	_, err = stmt.Exec(event.Name, event.Description, event.Location, event.DateTime, event.Id)
+	if err != nil {
+		return err
+	}
+	return nil
+}
