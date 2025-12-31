@@ -9,4 +9,5 @@ func RegisterRoutes(server *gin.Engine) {
 	server.PUT("/events/:id", updateEvents)
 	server.DELETE("/events/:id", deleteEvents)
 	server.POST("/user/signup", saveUser)
+	server.POST("/login", login)
 }

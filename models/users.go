@@ -1,6 +1,8 @@
 package models
 
 import (
+	"errors"
+
 	"example.com/rest-api/db"
 	"example.com/rest-api/utils"
 )
@@ -25,6 +27,24 @@ func (u User) Save() error {
 	_, err = pStmt.Exec(u.Email, pwd)
 	if err != nil {
 		return err
+	}
+	return nil
+}
+
+func (u User) ValidateCredentials() error {
+	query := `select password from users where email=?`
+	pStmt, err := db.DB.Prepare(query)
+	if err != nil {
+		return err
+	}
+	res := pStmt.QueryRow(u.Email)
+	var retrievedPassword string
+	err = res.Scan(&retrievedPassword)
+	if err != nil {
+		return err
+	}
+	if !utils.CompareHashPassword(retrievedPassword, u.Password) {
+		return errors.New("Credential is Invalid")
 	}
 	return nil
 }
