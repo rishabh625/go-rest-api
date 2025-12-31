@@ -30,8 +30,17 @@ func createTables() {
 		description TEXT NOT NULL,
 		location TEXT NOT NULL,
 		datetime DATETIME NOT NULL,
-		user_id integer);`
+		user_id integer,
+		FOREIGN KEY REFERENCES users(id));`
 	_, err := DB.Exec(createDBSQL)
+	if err != nil {
+		panic(err)
+	}
+	var usersDBSQL = `CREATE TABLE  IF NOT EXISTS users(
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		email TEXT NOT NULL UNIQUE,
+		password TEXT NOT NULL);`
+	_, err = DB.Exec(usersDBSQL)
 	if err != nil {
 		panic(err)
 	}
