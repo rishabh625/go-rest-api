@@ -31,7 +31,7 @@ func createTables() {
 		location TEXT NOT NULL,
 		datetime DATETIME NOT NULL,
 		user_id integer,
-		FOREIGN KEY REFERENCES users(id));`
+		FOREIGN KEY(user_id) REFERENCES users(id));`
 	_, err := DB.Exec(createDBSQL)
 	if err != nil {
 		panic(err)
