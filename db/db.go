@@ -44,4 +44,16 @@ func createTables() {
 	if err != nil {
 		panic(err)
 	}
+
+	var registrationDBSQL = `CREATE TABLE  IF NOT EXISTS registrations(
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		user_id INTEGER NOT NULL 
+		event_id INTEGER NOT NULL
+		FOREIGNKEY registrations(user_id) REFERENCES users(id),
+		FOREIGNKEY registrations(event_id) REFERENCES events(id),
+		);`
+	_, err = DB.Exec(registrationDBSQL)
+	if err != nil {
+		panic(err)
+	}
 }

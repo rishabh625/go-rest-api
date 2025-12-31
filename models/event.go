@@ -19,10 +19,10 @@ type Event struct {
 func (e Event) Save() Event {
 	query := `Insert INTO events(name,description,location,datetime,user_id)values(?,?,?,?,?)`
 	stmt, err := db.DB.Prepare(query)
-	defer stmt.Close()
 	if err != nil {
 		panic(err)
 	}
+	defer stmt.Close()
 	res, err := stmt.Exec(e.Name, e.Description, e.Location, e.DateTime, e.UserId)
 	if err != nil {
 		panic(err)
