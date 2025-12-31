@@ -63,3 +63,23 @@ func updateEvents(ctx *gin.Context) {
 	ctx.JSON(http.StatusOK, gin.H{"message": "Updated Sucessfully"})
 
 }
+
+func deleteEvents(ctx *gin.Context) {
+	id := ctx.Param("id")
+	eventId, err := strconv.Atoi(id)
+	if err != nil {
+		fmt.Println(err)
+		panic(err)
+	}
+	models.GetEvent(int64(eventId))
+	var event models.Event
+	event.Id = int64(eventId)
+	err = event.DeleteEvent()
+	if err != nil {
+		fmt.Println(err)
+		ctx.JSON(http.StatusInternalServerError, gin.H{"message": "failed to delete", "error": err})
+		return
+	}
+	ctx.JSON(http.StatusOK, gin.H{"message": "Deleted Sucessfully"})
+
+}

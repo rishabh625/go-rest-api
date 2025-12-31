@@ -89,3 +89,17 @@ func (event Event) UpdateEvent() error {
 	}
 	return nil
 }
+
+func (event Event) DeleteEvent() error {
+	query := `Delete from events where id= ?`
+	stmt, err := db.DB.Prepare(query)
+	if err != nil {
+		panic(err)
+	}
+	defer stmt.Close()
+	_, err = stmt.Exec(event.Id)
+	if err != nil {
+		return err
+	}
+	return nil
+}

@@ -7,4 +7,5 @@ func RegisterRoutes(server *gin.Engine) {
 	server.GET("/events/:id", getEventByID)
 	server.POST("/events/save", saveEvents)
 	server.PUT("/events/:id", updateEvents)
+	server.DELETE("/events/:id", deleteEvents)
 }
