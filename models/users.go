@@ -8,7 +8,7 @@ import (
 )
 
 type User struct {
-	Id       int64
+	Id       int64  `json:"id,omitempty"`
 	Email    string `binding:"required"`
 	Password string `binding:"required"`
 }
@@ -35,13 +35,14 @@ func (u User) ValidateCredentials() error {
 	query := `select password from users where email=?`
 	pStmt, err := db.DB.Prepare(query)
 	if err != nil {
-		return err
+		panic(err)
 	}
+	defer pStmt.Close()
 	res := pStmt.QueryRow(u.Email)
 	var retrievedPassword string
 	err = res.Scan(&retrievedPassword)
 	if err != nil {
-		return err
+		panic(err)
 	}
 	if !utils.CompareHashPassword(retrievedPassword, u.Password) {
 		return errors.New("Credential is Invalid")

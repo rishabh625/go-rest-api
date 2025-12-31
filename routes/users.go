@@ -1,6 +1,7 @@
 package routes
 
 import (
+	"fmt"
 	"net/http"
 
 	"example.com/rest-api/models"
@@ -26,13 +27,14 @@ func login(ctx *gin.Context) {
 	var user models.User
 	err := ctx.ShouldBindJSON(&user)
 	if err != nil {
-		ctx.JSON(http.StatusBadRequest, gin.H{"message": "Failed to login User", "error": err})
+		ctx.JSON(http.StatusBadRequest, gin.H{"message": "Failed to login User Bad Request", "error": err})
 		return
 	}
 	err = user.ValidateCredentials()
+	fmt.Println(err)
 	if err != nil {
-		ctx.JSON(http.StatusBadRequest, gin.H{"message": "Failed to login User", "error": err})
+		ctx.JSON(http.StatusBadRequest, gin.H{"message": "Failed to login User", "error": err.Error()})
 		return
 	}
-	ctx.JSON(http.StatusCreated, gin.H{"message": "User login Sucessfully"})
+	ctx.JSON(http.StatusOK, gin.H{"message": "User login Sucessful"})
 }
