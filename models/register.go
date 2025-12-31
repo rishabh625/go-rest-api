@@ -17,7 +17,7 @@ func (e Event) RegisterEvent(userId int64) (int64, error) {
 }
 
 func (e Event) CancelRegisteredEvent(userId int64) (int64, error) {
-	query := `INSERT INTO registrations(user_id,event_id) values(?,?);`
+	query := `Delete from registrations where user_id =? AND event_id =?;`
 	prepareStmt, err := db.DB.Prepare(query)
 	if err != nil {
 		return 0, err

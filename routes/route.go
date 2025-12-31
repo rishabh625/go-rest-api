@@ -10,4 +10,5 @@ func RegisterRoutes(server *gin.Engine) {
 	server.DELETE("/events/:id", deleteEvents)
 	server.POST("/user/signup", saveUser)
 	server.POST("/login", login)
+	server.POST("/events/:id/register", registerEvent)
 }
