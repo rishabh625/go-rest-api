@@ -1,6 +1,7 @@
 package models
 
 import (
+	"fmt"
 	"time"
 
 	"example.com/rest-api/db"
@@ -59,6 +60,7 @@ func GetEvent(id int64) Event {
 	if err != nil {
 		panic(err)
 	}
+	defer prepareStmt.Close()
 	res, err := prepareStmt.Query(id)
 	if err != nil {
 		panic(err)
@@ -67,13 +69,14 @@ func GetEvent(id int64) Event {
 	if d {
 		res.Scan(&event.Id, &event.Name, &event.Location, &event.Description, &event.DateTime, &event.UserId)
 	}
+	res.Close()
 	return event
 }
 
 func (event Event) UpdateEvent() error {
 	query := `update events
 	 set name=?, description=?, location=?,datetime=?
-	where id=?`
+	where id=?;`
 	stmt, err := db.DB.Prepare(query)
 	if err != nil {
 		panic(err)
@@ -81,6 +84,7 @@ func (event Event) UpdateEvent() error {
 	defer stmt.Close()
 	_, err = stmt.Exec(event.Name, event.Description, event.Location, event.DateTime, event.Id)
 	if err != nil {
+		fmt.Println("Error in updating db: ")
 		return err
 	}
 	return nil
