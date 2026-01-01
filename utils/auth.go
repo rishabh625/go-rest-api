@@ -38,17 +38,21 @@ func VerifyToken(token string) (int64, error) {
 		}
 		return mySigningKey, nil
 	})
+	// fmt.Println(retrievedToken, retrievedToken.Valid)
 	if err != nil {
 		return 0, err
 	}
-	if retrievedToken.Valid {
+	if !retrievedToken.Valid {
 		return 0, errors.New("Token is invalidm")
 	}
-	claims, ok := retrievedToken.Claims.(jwt.MapClaims)
+
+	parsedClaims, ok := retrievedToken.Claims.(*jwt.MapClaims)
 	if !ok {
 		return 0, errors.New("Token is invalid")
 	}
 	//email := claims["Email"].(string)
-	id := claims["ID"].(int64)
-	return id, nil
+	mp := *parsedClaims
+	fmt.Println(mp)
+	rid := mp["ID"].(float64)
+	return int64(rid), nil
 }

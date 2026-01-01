@@ -31,7 +31,8 @@ func login(ctx *gin.Context) {
 		ctx.JSON(http.StatusBadRequest, gin.H{"message": "Failed to login User Bad Request", "error": err})
 		return
 	}
-	err = user.ValidateCredentials()
+	id, err := user.ValidateCredentials()
+	user.Id = id
 	fmt.Println(err)
 	if err != nil {
 		ctx.JSON(http.StatusBadRequest, gin.H{"message": "Failed to login User", "error": err.Error()})

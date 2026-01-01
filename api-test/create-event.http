@@ -1,4 +1,5 @@
 POST http://localhost:8080/events/save
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJFbWFpbCI6InJpc2hhYmgyQHRlc3QuY29tIiwiSUQiOjIsImNsYWltIjp7ImlzcyI6InRlc3QiLCJleHAiOjE1MTYyMzkwMjJ9fQ.IByKdAxplPzmXsanZNThVUTdG5ybwTD7T42dtrVS8h8
 content-type: application/json
 
 {

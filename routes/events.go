@@ -34,6 +34,10 @@ func saveEvents(ctx *gin.Context) {
 		fmt.Println("Got error ", err)
 		return
 	}
+	userIdString, _ := ctx.Get("user_id")
+	fmt.Println("UID: ", userIdString)
+	fmt.Println(ctx.Keys)
+	events.UserId = userIdString.(int64)
 	ev := events.Save()
 	fmt.Println("Events : ", ev)
 	ctx.JSON(http.StatusAccepted, gin.H{"message": "Recieved Message", "data": ev})
@@ -54,6 +58,8 @@ func updateEvents(ctx *gin.Context) {
 	}
 	models.GetEvent(int64(eventId))
 	event.Id = int64(eventId)
+	userIdString, _ := ctx.Get("user_id")
+	event.UserId = userIdString.(int64)
 	err = event.UpdateEvent()
 	if err != nil {
 		fmt.Println(err)

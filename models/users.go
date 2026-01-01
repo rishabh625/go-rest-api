@@ -31,8 +31,8 @@ func (u User) Save() error {
 	return nil
 }
 
-func (u User) ValidateCredentials() error {
-	query := `select password from users where email=?`
+func (u User) ValidateCredentials() (int64, error) {
+	query := `select id,password from users where email=?`
 	pStmt, err := db.DB.Prepare(query)
 	if err != nil {
 		panic(err)
@@ -40,12 +40,13 @@ func (u User) ValidateCredentials() error {
 	defer pStmt.Close()
 	res := pStmt.QueryRow(u.Email)
 	var retrievedPassword string
-	err = res.Scan(&retrievedPassword)
+	var id int64
+	err = res.Scan(&id, &retrievedPassword)
 	if err != nil {
 		panic(err)
 	}
 	if !utils.CompareHashPassword(retrievedPassword, u.Password) {
-		return errors.New("Credential is Invalid")
+		return 0, errors.New("Credential is Invalid")
 	}
-	return nil
+	return id, nil
 }

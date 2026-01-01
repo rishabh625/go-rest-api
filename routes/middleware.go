@@ -15,7 +15,7 @@ func Authenticate(ctx *gin.Context) {
 		ctx.AbortWithStatus(http.StatusUnauthorized)
 	}
 	id, err := utils.VerifyToken(token)
-	if err != nil {
+	if err != nil || id == 0 {
 		fmt.Println(err)
 		ctx.AbortWithStatus(http.StatusUnauthorized)
 	}
