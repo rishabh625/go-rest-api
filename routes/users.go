@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"example.com/rest-api/models"
+	"example.com/rest-api/utils"
 	"github.com/gin-gonic/gin"
 )
 
@@ -36,5 +37,9 @@ func login(ctx *gin.Context) {
 		ctx.JSON(http.StatusBadRequest, gin.H{"message": "Failed to login User", "error": err.Error()})
 		return
 	}
-	ctx.JSON(http.StatusOK, gin.H{"message": "User login Sucessful"})
+	token, err := utils.CreateToken(user.Email, user.Id)
+	if err != nil {
+		ctx.JSON(http.StatusUnauthorized, gin.H{"message": "Failed to login User"})
+	}
+	ctx.JSON(http.StatusOK, gin.H{"message": "User login Sucessful", "token": token})
 }
