@@ -2,6 +2,7 @@ package utils
 
 import (
 	"errors"
+	"fmt"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
@@ -31,6 +32,7 @@ func VerifyToken(token string) (int64, error) {
 	claims := jwt.MapClaims{}
 	retrievedToken, err := jwt.ParseWithClaims(token, &claims, func(t *jwt.Token) (any, error) {
 		_, ok := t.Method.(*jwt.SigningMethodHMAC)
+		fmt.Println(t.Method, ok)
 		if !ok {
 			return nil, errors.New("Token is invalid")
 		}
@@ -40,7 +42,7 @@ func VerifyToken(token string) (int64, error) {
 		return 0, err
 	}
 	if retrievedToken.Valid {
-		return 0, errors.New("Token is invalid")
+		return 0, errors.New("Token is invalidm")
 	}
 	claims, ok := retrievedToken.Claims.(jwt.MapClaims)
 	if !ok {
